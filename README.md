@@ -22,6 +22,3 @@ Analysis code for the manuscript, from fMRIPrep outputs to figures and tables.
 The HTML guide gives execution order and cache locations. This repository includes behavioral records for the 29 manuscript participants. It does
 not include fMRI images, fitted GLMs, or analysis caches; fMRIPrep must
 already have been run. Dependencies vary by stage (Python, FSL, MATLAB/SPM).
-
-
-Manuscript artwork and local organization tools are maintained separately and are not included here.
