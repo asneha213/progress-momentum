@@ -1,4 +1,4 @@
-# Goal-switching fMRI — manuscript code
+# Progress momentum
 
 Analysis code for the manuscript, from fMRIPrep outputs to figures and tables.
 
@@ -12,8 +12,6 @@ Analysis code for the manuscript, from fMRIPrep outputs to figures and tables.
 | `fmri_analysis/` | Events, first/group GLMs, caches, neural figures, and Tables 1–2 |
 | `fmri_analysis/batch/` | Cluster job launchers |
 | `fmri_analysis/bms/` | MATLAB/SPM model comparisons |
-| `papers/…/scripts/` | Figure-label finishing; inputs are in the adjacent `figures/` folder |
-| `tools/manuscript_bundle/` | Code and cache organization tools |
 
 ## Reproduce
 
@@ -25,5 +23,5 @@ The HTML guide gives execution order and cache locations. This repository includ
 not include fMRI images, fitted GLMs, or analysis caches; fMRIPrep must
 already have been run. Dependencies vary by stage (Python, FSL, MATLAB/SPM).
 
-[Cache copying instructions](tools/manuscript_bundle/CACHE_README.md) ·
-[Detailed pipeline notes](tools/manuscript_bundle/README.md)
+
+Manuscript artwork and local organization tools are maintained separately and are not included here.
