@@ -32,6 +32,12 @@ MODELS = ['momentum_learn_alt_goal', 'momentum', 'momentum_with_pros_subgoal',
           'retrospective', 'progress']
 PREFIX = 'composite_goal_subgoal_events_at_goal_action_outcome_onset_with_switch_perseverance_progress'
 SERVER_PROJECT = Path('/home/saenugu/Projects/goal-switching-fmri')
+# Use the released behavior by default; retain the server fallback for older checkouts.
+BUNDLED_BEHAVIOR_ROOT = Path(__file__).resolve().parents[1] / 'data/behavioral'
+DEFAULT_BEHAVIOR_ROOT = Path(os.environ.get('GOAL_SWITCHING_BEHAVIOR_ROOT', str(
+    BUNDLED_BEHAVIOR_ROOT if BUNDLED_BEHAVIOR_ROOT.is_dir() else SERVER_PROJECT/'fmri/subject_data'
+)))
+
 SERVER_DERIVATIVES = Path('/resnick/groups/ODohertylab/saenugu/goal-switching/fw_subjects/data_bids/derivatives')
 EPOCHS = ['goal', 'action', 'outcome']
 MOTION = ['trans_x', 'trans_y', 'trans_z', 'rot_x', 'rot_y', 'rot_z']
@@ -568,7 +574,7 @@ def write_group_outputs(folds, subjects, out):
 def parse_args(default_output_prefix='common_controls_loro_29_'):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--derivatives',type=Path,default=SERVER_DERIVATIVES/'fmriprep-23p1p3')
-    p.add_argument('--behavior-root',type=Path,default=SERVER_PROJECT/'fmri/subject_data')
+    p.add_argument('--behavior-root',type=Path,default=DEFAULT_BEHAVIOR_ROOT)
     p.add_argument('--model-results',type=Path,default=SERVER_PROJECT/'analysis/results')
     p.add_argument('--model-code-root',type=Path,default=Path(__file__).resolve().parents[1]/'analysis/src')
     p.add_argument('--design-root',type=Path,help='Optional legacy input: reuse saved independent-run designs instead of generating them')

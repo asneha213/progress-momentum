@@ -37,6 +37,13 @@ else:
     CACHE_DIR = '/resnick/groups/ODohertylab/saenugu/goal-switching/fw_subjects/data_bids/derivatives/outputs/cache/'
 
 
+# Prefer the public behavioral release; an explicit environment path takes precedence.
+_bundled_behavior = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'data', 'behavioral'))
+if os.path.isdir(_bundled_behavior):
+    FMRI_SUB_BEHAVIOR = _bundled_behavior + '/'
+if os.environ.get('GOAL_SWITCHING_BEHAVIOR_ROOT'):
+    FMRI_SUB_BEHAVIOR = os.path.abspath(os.path.expanduser(os.environ['GOAL_SWITCHING_BEHAVIOR_ROOT'])) + '/'
+
 FMRI_SUBJECT_LIST = os.listdir(FMRI_SUB_BEHAVIOR)
 
 ACTIVE_SUBJECT_IDS = list(set(np.arange(10, 43)) - set(np.array([22, 23, 27, 40])))

@@ -8,7 +8,7 @@ __pycache__/
 *credentials*
 *.pem
 *.key
-# Participant data and large computed products
+# Private/local data and large computed products
 fmri_data/
 fmri/subject_data/
 output*/
@@ -29,3 +29,6 @@ papers/**/*.sty
 papers/**/*.pdf
 # Local provenance records reference the full offline bundle
 reproduction_metadata/
+
+# Curated manuscript behavioral records are intentionally versioned.
+!data/behavioral/**/*.pkl

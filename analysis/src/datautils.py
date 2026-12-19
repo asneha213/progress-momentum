@@ -43,6 +43,11 @@ else:
     ONLINE_DATA = '/home/saenugu/Projects/goal-switching-fmri/data/'
 
 
+# Prefer the public behavioral release; an explicit environment path takes precedence.
+_bundled_behavior = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'data', 'behavioral'))
+if os.path.isdir(_bundled_behavior):
+    FMRI_SUB_BEHAVIOR = _bundled_behavior + '/'
+
 if os.environ.get('GOAL_SWITCHING_BEHAVIOR_ROOT'):
     FMRI_SUB_BEHAVIOR = os.path.abspath(os.path.expanduser(os.environ['GOAL_SWITCHING_BEHAVIOR_ROOT'])) + '/'
 if os.environ.get('GOAL_SWITCHING_MODEL_RESULTS'):

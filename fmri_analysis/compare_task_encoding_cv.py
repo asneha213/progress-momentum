@@ -276,7 +276,7 @@ def write_group_outputs(folds,run_scores,qc,coefficients,tuning,subjects,out):
 def parse_args():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--derivatives',type=Path,default=common.SERVER_DERIVATIVES/'fmriprep-23p1p3')
-    p.add_argument('--behavior-root',type=Path,default=common.SERVER_PROJECT/'fmri/subject_data')
+    p.add_argument('--behavior-root',type=Path,default=common.DEFAULT_BEHAVIOR_ROOT)
     p.add_argument('--model-results',type=Path,default=common.SERVER_PROJECT/'analysis/results')
     p.add_argument('--model-code-root',type=Path,default=Path(__file__).resolve().parents[1]/'analysis/src')
     p.add_argument('--out',type=Path,default=common.SERVER_DERIVATIVES/('task_encoding_cv_29_'+datetime.now().strftime('%Y%m%d_%H%M%S')))
