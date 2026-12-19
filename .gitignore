@@ -1,0 +1,31 @@
+# Local/generated files
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*credentials*
+*.pem
+*.key
+# Participant data and large computed products
+fmri_data/
+fmri/subject_data/
+output*/
+analysis/cache/
+analysis/results*/
+fmri_analysis/cache/
+fmri_analysis/results/
+*.nii
+*.nii.gz
+*.pkl
+*.joblib
+# Keep manuscript source and journal files out of the code release
+papers/**/*.tex
+papers/**/*.bib
+papers/**/*.bst
+papers/**/*.cls
+papers/**/*.sty
+papers/**/*.pdf
+# Local provenance records reference the full offline bundle
+reproduction_metadata/
